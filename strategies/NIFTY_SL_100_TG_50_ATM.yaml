@@ -1,0 +1,21 @@
+# Short ATM straddle, NIFTY nearest expiry. Rules: D:\strategymd\Strategy - SL and Target Logic.md
+name: NIFTY_SL_100_TG_50_ATM
+underlying: NIFTY
+expiry: nearest
+entry_time: "09:30"        # price = close of the 09:29 candle (09:29:59)
+exit_time: "15:30"         # price = close of the 15:29 candle (15:29:59)
+legs:
+  - { type: CE, strike: ATM, side: sell, qty: 1300 }
+  - { type: PE, strike: ATM, side: sell, qty: 1300 }
+exit:
+  sl_pct: 100
+  tgt_pct: 50
+  sl_slippage: 1
+  tgt_slippage: 1
+reentry:
+  mode: ASAP
+  on_sl: 5
+  on_tgt: 5
+period:
+  start: 2023-01-02
+  end: 2026-12-01
